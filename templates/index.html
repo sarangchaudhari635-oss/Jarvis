@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jarvis AI Assistant - Voice-controlled intelligent system interface">
+    <title>J.A.R.V.I.S. — AI Assistant Interface</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="bg-grid"></div>
+    <div class="bg-radial"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="app-container">
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="header-inner">
+                <div class="logo-group">
+                    <div class="logo-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1.27A7 7 0 0 1 8 18H7a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a5 5 0 0 1 5-5V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/>
+                            <path d="M10 17v3"/>
+                            <path d="M14 17v3"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">JARVIS</span>
+                    <span class="logo-version">v2.0</span>
+                </div>
+                <div class="header-status">
+                    <div class="status-badge">
+                        <span class="status-dot"></span>
+                        SYSTEMS ONLINE
+                    </div>
+                    <span class="clock" id="clock">00:00:00</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="main-content">
+            <!-- System Status Cards -->
+            <div class="system-cards">
+                <div class="sys-card">
+                    <div class="sys-card-label">Core Status</div>
+                    <div class="sys-card-value green" id="statusValue">LOADING</div>
+                </div>
+                <div class="sys-card">
+                    <div class="sys-card-label">Commands</div>
+                    <div class="sys-card-value" id="commandsValue">—</div>
+                </div>
+                <div class="sys-card">
+                    <div class="sys-card-label">AI Engine</div>
+                    <div class="sys-card-value purple" id="engineValue">—</div>
+                </div>
+                <div class="sys-card">
+                    <div class="sys-card-label">Session</div>
+                    <div class="sys-card-value amber" id="uptimeValue">00:00</div>
+                </div>
+            </div>
+
+            <!-- Conversation Panel -->
+            <div class="conversation-panel">
+                <div class="conv-header">
+                    <span class="conv-title">Communication Log</span>
+                    <div class="conv-actions">
+                        <button class="conv-action-btn" id="clearBtn">Clear</button>
+                    </div>
+                </div>
+
+                <div class="conv-messages" id="messages">
+                    <!-- Welcome State -->
+                    <div class="welcome-state" id="welcomeState">
+                        <div class="welcome-orb"></div>
+                        <h1 class="welcome-title">JARVIS ONLINE</h1>
+                        <p class="welcome-subtitle">
+                            Voice-activated AI assistant ready. Click the microphone or type a command below to begin.
+                        </p>
+                        <div class="quick-commands">
+                            <button class="quick-cmd" data-cmd="hello">👋 Say Hello</button>
+                            <button class="quick-cmd" data-cmd="what time is it">🕐 Time</button>
+                            <button class="quick-cmd" data-cmd="open chrome">🌐 Open Chrome</button>
+                            <button class="quick-cmd" data-cmd="open youtube">▶️ YouTube</button>
+                            <button class="quick-cmd" data-cmd="system status">📊 Status</button>
+                        </div>
+                    </div>
+
+                    <!-- Typing Indicator -->
+                    <div class="typing-indicator" id="typingIndicator">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ===== INPUT AREA ===== -->
+        <div class="input-area">
+            <div class="input-container">
+                <button class="voice-btn" id="voiceBtn" title="Click to speak">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                        <line x1="12" x2="12" y1="19" y2="22"/>
+                    </svg>
+                </button>
+                <div class="input-wrapper">
+                    <input
+                        type="text"
+                        class="command-input"
+                        id="commandInput"
+                        placeholder="Type a command or click the mic..."
+                        autocomplete="off"
+                        spellcheck="false"
+                    >
+                    <span class="input-shortcut">Enter ↵</span>
+                </div>
+                <button class="send-btn" id="sendBtn" disabled title="Send command">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m22 2-7 20-4-9-9-4z"/>
+                        <path d="M22 2 11 13"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
